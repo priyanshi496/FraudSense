@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+{% block title %}Prediction Result{% endblock %}
+{% block content %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0e1a;
+    color: white;
+    overflow-x: hidden;
+  }
+  
+  .background-pattern {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+    z-index: -2;
+  }
+  
+  .grid-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+  }
+  
+  .result-wrapper {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    text-align: center;
+  }
+  
+  .header {
+    margin-bottom: 40px;
+    margin-top: 90px;
+  }
+  
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #ffd6ff;
+    font-weight: 600;
+    font-size: 1.8rem;
+  }
+  
+  .result-status {
+    margin: 30px 0;
+    padding: 25px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .status-fraud {
+    background: rgba(255, 75, 92, 0.1);
+    border: 1px solid rgba(255, 75, 92, 0.3);
+  }
+  
+  .status-safe {
+    background: rgba(79, 255, 144, 0.1);
+    border: 1px solid rgba(79, 255, 144, 0.3);
+  }
+  
+  .status-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: block;
+  }
+  
+  .status-text {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 10px 0;
+  }
+  
+  .fraud-text {
+    color: #ff4b5c;
+  }
+  
+  .safe-text {
+    color: #4fff90;
+  }
+  
+  .status-description {
+    color: #ddd;
+    font-size: 0.95rem;
+    margin-top: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 32px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    margin-top: 30px;
+    gap: 8px;
+  }
+  
+  .button-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+  }
+  
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.15);
+    text-decoration: none;
+    color: white;
+  }
+  
+  .button-primary:hover {
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  }
+  
+  .alert {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    color: #ffc107;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    backdrop-filter: blur(8px);
+  }
+  
+  .pulse-animation {
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+  
+  .back-icon {
+    font-size: 1rem;
+  }
+  
+  @media (max-width: 768px) {
+    .result-wrapper {
+      margin: 20px;
+      padding: 20px;
+    }
+    
+    .header {
+      margin-top: 40px;
+    }
+    
+    h2 {
+      font-size: 1.5rem;
+    }
+    
+    .status-icon {
+      font-size: 2.5rem;
+    }
+    
+    .status-text {
+      font-size: 1.2rem;
+    }
+  }
+</style>
+
+<div class="background-pattern"></div>
+<div class="grid-overlay"></div>
+
+<div class="container">
+  <div class="header">
+    <div></div>
+  </div>
+  
+  <div class="result-wrapper">
+    <h2>Employee Re-verification Result</h2>
+    
+    <div class="result-status {% if is_fraud %}status-fraud{% else %}status-safe{% endif %}">
+      {% if is_fraud %}
+        <span class="status-icon pulse-animation">🚨</span>
+        <p class="status-text fraud-text">This transaction is confirmed as FRAUD.</p>
+        <p class="status-description">
+          The system has detected suspicious patterns in this transaction. 
+          Immediate action is required to prevent potential financial loss.
+        </p>
+      {% else %}
+        <span class="status-icon">✅</span>
+        <p class="status-text safe-text">This transaction appears SAFE.</p>
+        <p class="status-description">
+          All security checks have been passed successfully. 
+          The transaction shows no signs of fraudulent activity.
+        </p>
+      {% endif %}
+    </div>
+    
+    <a href="{% url 'employee_dashboard' %}" class="button button-primary">
+      <span class="back-icon">←</span>
+      Back to Dashboard
+    </a>
+    
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

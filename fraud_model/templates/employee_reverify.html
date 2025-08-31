@@ -1,0 +1,175 @@
+{% extends 'base.html' %} {% block title %}Re-verify Fraud Submission{% endblock%} 
+{% block content %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0e1a;
+    color: white;
+    overflow-x: hidden;
+  }
+  .reverify-wrapper {
+    
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    color: #fff;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #ffd6ff;
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #ddd;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    outline: none;
+  }
+
+  input::placeholder {
+    color: #ccc;
+  }
+
+  button {
+    margin-top: 30px;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    background: linear-gradient(45deg, #b144cf, #e867bb);
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    opacity: 0.9;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0e1a;
+    color: white;
+    overflow-x: hidden;
+  }
+
+  .background-pattern {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+    z-index: -2;
+  }
+
+  .grid-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    margin-top: 90px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px 32px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .button-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .button-primary:hover {
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  }
+
+
+
+</style>
+
+<div class="background-pattern"></div>
+<div class="grid-overlay"></div>
+<div class="container">
+  <div class="header">
+    <div></div>
+  </div>
+<div class="reverify-wrapper">
+  <h2>Re-verify Fraud Case #{{ submission.id }}</h2>
+
+  <form method="post" action="">
+    {% csrf_token %}
+    <label>Sender ID</label>
+    <input type="text" name="sender_id" required>
+
+    <label>Sender's Old Balance</label>
+    <input type="number" step="0.01" name="old_balance" required>
+
+    <label>Sender's New Balance</label>
+    <input type="number" step="0.01" name="new_balance" required>
+
+    <label>Recipient ID</label>
+    <input type="text" name="recipient_id" required>
+
+    <label>Recipient's Old Balance</label>
+    <input type="number" step="0.01" name="recipient_old_balance" required>
+
+    <label>Recipient's New Balance</label>
+    <input type="number" step="0.01" name="recipient_new_balance" required>
+
+    <button class="button button-primary" type="submit">Verify Fraud</button>
+</form>
+</div>
+</div>
+{% endblock %}

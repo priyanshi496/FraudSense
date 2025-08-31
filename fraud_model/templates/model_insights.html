@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% block title %}Fraud Score Insights{% endblock %}
+
+{% block content %}
+<div class="background-pattern"></div>
+<div class="grid-overlay"></div>
+
+<div class="container">
+  <div class="header">
+    <div class="header-icon">📊</div>
+    <h2>Fraud Score Insights</h2>
+    <p class="subtitle">
+      Analyze submissions and monitor fraud detection performance using our AI system.
+    </p>
+  </div>
+
+  <div class="table-container" style="text-align: center;">
+    <div class="stats" style="display: flex; justify-content: center; gap: 40px; margin-bottom: 30px; flex-wrap: wrap;">
+      <div class="stat-box">
+        <strong>{{ total_submissions }}</strong><br /> Submissions
+      </div>
+      <div class="stat-box">
+        <strong>{{ avg_score }}%</strong><br /> Avg Fraud Score
+      </div>
+    </div>
+
+    {% if chart %}
+    <div class="insights-chart" style="margin-top: 20px;">
+      <img src="data:image/png;base64,{{ chart }}" alt="Fraud Score Distribution" style="max-width: 100%; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);">
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-state-icon">📉</div>
+      <h3>No Data Available</h3>
+      <p>
+        Insights will appear once submissions are recorded in the system.
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0e1a;
+    color: white;
+    overflow-x: hidden;
+  }
+
+  .background-pattern {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+    z-index: -2;
+  }
+
+  .grid-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    margin-top: 100px;
+  }
+
+  .header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.8) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .table-container {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .stat-box {
+    padding: 20px 30px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #fff;
+    min-width: 150px;
+  }
+
+  .back-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 28px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .back-button:hover {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.6;
+  }
+
+  .empty-state h3 {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .empty-state p {
+    font-size: 1rem;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+{% endblock %}
